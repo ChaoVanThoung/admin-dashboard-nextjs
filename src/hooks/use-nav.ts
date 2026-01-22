@@ -17,7 +17,6 @@
  */
 
 import { useMemo } from 'react';
-import { useOrganization, useUser } from '@clerk/nextjs';
 import type { NavItem } from '@/types';
 
 /**
@@ -26,6 +25,27 @@ import type { NavItem } from '@/types';
  * @param items - Array of navigation items to filter
  * @returns Filtered items
  */
+
+const useUser = () => ({
+  user: {
+    id: '001',
+    imageUrl: undefined,
+    fullName: 'Vanthoung Chao',
+    emailAddresses: [{ emailAddress: 'vanthoung@example.com' }]
+  }
+});
+
+const useOrganization = () => ({
+  organization: {
+    id: 'org_001',
+    name: 'Asmoth Tech'
+  },
+  membership: {
+    role: 'admin', // or "member"
+    permissions: ['read', 'write']
+  }
+});
+
 export function useFilteredNavItems(items: NavItem[]) {
   const { organization, membership } = useOrganization();
   const { user } = useUser();

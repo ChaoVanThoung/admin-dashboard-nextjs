@@ -1,8 +1,6 @@
 'use client';
 
 import PageContainer from '@/components/layout/page-container';
-import { OrganizationProfile } from '@clerk/nextjs';
-import { dark } from '@clerk/themes';
 import { useTheme } from 'next-themes';
 import { teamInfoContent } from '@/config/infoconfig';
 
@@ -16,11 +14,15 @@ export default function TeamPage() {
       pageDescription='Manage your workspace team, members, roles, security and more.'
       infoContent={teamInfoContent}
     >
-      <OrganizationProfile
+      {/* <OrganizationProfile
         appearance={{
           baseTheme: isDark ? dark : undefined
         }}
-      />
+      /> */}
+
+      <div className={isDark ? 'text-white' : 'text-black'}>
+        Team members will be displayed here.
+      </div>
     </PageContainer>
   );
 }

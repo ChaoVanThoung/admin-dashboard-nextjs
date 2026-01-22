@@ -1,6 +1,5 @@
 'use client';
 
-import { useAuth, useOrganizationList } from '@clerk/nextjs';
 import { Check, ChevronsUpDown, GalleryVerticalEnd, Plus } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -22,6 +21,33 @@ import {
 } from '@/components/ui/sidebar';
 import { useEffect } from 'react';
 
+function useOrganizationList(_: {
+  userMemberships: {
+    infinite: boolean;
+    keepPreviousData: boolean;
+  };
+}) {
+  return {
+    isLoaded: true,
+    setActive: () => {},
+    userMemberships: {
+      data: [
+        {
+          id: 'mem_001',
+          role: 'admin',
+          organization: {
+            id: 'org_001',
+            name: 'Asmoth Tech',
+            slug: 'asmoth-tech',
+            hasImage: false,
+            imageUrl: null
+          }
+        }
+      ]
+    }
+  };
+}
+
 export function OrgSwitcher() {
   const { isMobile, state } = useSidebar();
   const router = useRouter();
@@ -32,31 +58,31 @@ export function OrgSwitcher() {
     }
   });
 
-  const { orgId } = useAuth();
+  // const { orgId } = useAuth();
 
-  useEffect(() => {
-    console.log('revalidating memberships');
-    if (userMemberships?.revalidate) {
-      void userMemberships.revalidate();
-    }
-  }, [orgId]);
+  // useEffect(() => {
+  //   console.log('revalidating memberships');
+  //   if (userMemberships?.revalidate) {
+  //     void userMemberships.revalidate();
+  //   }
+  // }, [orgId]);
 
   // Get the currently active organization
-  const activeOrganization = userMemberships?.data?.find(
-    (membership) => membership.organization.id === orgId
-  )?.organization;
+  // const activeOrganization = userMemberships?.data?.find(
+  //   (membership) => membership.organization.id === orgId
+  // )?.organization;
 
   // Handle organization switch
-  const handleOrganizationSwitch = async (organizationId: string) => {
-    if (orgId === organizationId || !setActive) {
-      return; // Already active or setActive not available
-    }
-    try {
-      await setActive({ organization: organizationId });
-    } catch (error) {
-      console.error('Failed to switch organization:', error);
-    }
-  };
+  // const handleOrganizationSwitch = async (organizationId: string) => {
+  //   if (orgId === organizationId || !setActive) {
+  //     return; // Already active or setActive not available
+  //   }
+  //   try {
+  //     await setActive({ organization: organizationId });
+  //   } catch (error) {
+  //     console.error('Failed to switch organization:', error);
+  //   }
+  // };
 
   // Show loading state
   if (!isLoaded) {
@@ -124,8 +150,7 @@ export function OrgSwitcher() {
   }
 
   // Use active organization or first organization as fallback
-  const displayOrganization =
-    activeOrganization || userMemberships.data[0]?.organization;
+  const displayOrganization = userMemberships.data[0]?.organization;
 
   if (!displayOrganization) {
     return null;
@@ -189,13 +214,13 @@ export function OrgSwitcher() {
               Organizations
             </DropdownMenuLabel>
             {userMemberships.data.map((membership, index) => {
-              const isActive = membership.organization.id === orgId;
+              // const isActive = membership.organization.id === orgId;
               return (
                 <DropdownMenuItem
                   key={membership.id}
-                  onClick={() =>
-                    handleOrganizationSwitch(membership.organization.id)
-                  }
+                  // onClick={() =>
+                  //   // handleOrganizationSwitch(membership.organization.id)
+                  // }
                   className='gap-2 p-2'
                 >
                   <div className='flex size-6 items-center justify-center overflow-hidden rounded-md border'>
@@ -213,10 +238,10 @@ export function OrgSwitcher() {
                     )}
                   </div>
                   {membership.organization.name}
-                  {isActive && <Check className='ml-auto size-4' />}
-                  {!isActive && (
+                  {/* {isActive && <Check className='ml-auto size-4' />} */}
+                  {/* {!isActive && (
                     <DropdownMenuShortcut>⌘{index + 1}</DropdownMenuShortcut>
-                  )}
+                  )} */}
                 </DropdownMenuItem>
               );
             })}
